@@ -5,9 +5,21 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_EXPORT_COMPILE_COMMANDS true)
 set(CMAKE_CXX_FLAGS "-g -Wall -Werror")
 
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(AVFORMAT REQUIRED IMPORTED_TARGET libavformat)
+pkg_check_modules(AVCODEC REQUIRED IMPORTED_TARGET libavcodec)
+pkg_check_modules(AVUTIL REQUIRED IMPORTED_TARGET libavutil)
+
+message(STATUS "AVFORMAT Include Dirs: ${AVFORMAT_INCLUDE_DIRS}")
+
 add_executable(${PROJECT_NAME})
-target_include_directories(${PROJECT_NAME} PRIVATE ${Vulkan_INCLUDE_DIRS})
-target_link_libraries(${PROJECT_NAME} PRIVATE)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    PkgConfig::AVFORMAT
+    PkgConfig::AVCODEC
+    PkgConfig::AVUTIL
+)
 
 add_subdirectory(vendor)
 add_subdirectory(src)
